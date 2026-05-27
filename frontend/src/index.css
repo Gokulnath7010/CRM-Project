@@ -1,0 +1,253 @@
+body.light {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+body.dark {
+    background: #0f172a;
+    color: white;
+}
+
+body.dark .dashboard-content,
+body.dark .customers-content,
+body.dark .employees-content,
+body.dark .attendance-content,
+body.dark .leads-content {
+    background: #0f172a;
+    color: white;
+}
+
+body.dark .page-title,
+body.dark .dashboard-title,
+body.dark .employees-title,
+body.dark .attendance-title,
+body.dark .leads-title,
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark h4,
+body.dark p,
+body.dark label,
+body.dark span,
+body.dark td,
+body.dark th {
+    color: white;
+}
+
+body.dark table {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark th {
+    background: #334155;
+}
+
+body.dark td {
+    border-color: #475569;
+}
+
+body.dark .kpi-card,
+body.dark .chart-card,
+body.dark .customer-form,
+body.dark .employee-form,
+body.dark .attendance-form,
+body.dark .lead-form {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark .customers-table,
+body.dark .employees-table,
+body.dark .attendance-table,
+body.dark .leads-table {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark .navbar,
+body.dark .sidebar {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark a {
+    color: white;
+}
+
+body.dark {
+    background: #0f172a;
+    color: white;
+}
+
+body.dark .tasks-content,
+body.dark .projects-content,
+body.dark .finance-content,
+body.dark .inventory-content,
+body.dark .employees-content,
+body.dark .customers-content,
+body.dark .attendance-content,
+body.dark .dashboard-content,
+body.dark .leads-content {
+    background: #0f172a;
+    color: white;
+}
+
+body.dark .tasks-container,
+body.dark .projects-container,
+body.dark .finance-container,
+body.dark .inventory-container {
+    color: white;
+}
+
+body.dark .task-form,
+body.dark .project-form,
+body.dark .finance-form,
+body.dark .inventory-form,
+body.dark .employee-form,
+body.dark .customer-form,
+body.dark .attendance-form {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+body.dark .task-input,
+body.dark .project-input,
+body.dark .finance-input,
+body.dark .inventory-input,
+body.dark .employee-input,
+body.dark .customer-input,
+body.dark .attendance-input,
+body.dark textarea,
+body.dark select,
+body.dark input {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder {
+    color: #cbd5e1;
+}
+
+body.dark .task-card,
+body.dark .project-card,
+body.dark .invoice-card,
+body.dark .inventory-card,
+body.dark .kanban-column,
+body.dark .kpi-card,
+body.dark .chart-card {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark .tasks-title,
+body.dark .projects-title,
+body.dark .finance-title,
+body.dark .inventory-title,
+body.dark h1,
+body.dark h2,
+body.dark h3,
+body.dark p,
+body.dark span,
+body.dark label,
+body.dark td,
+body.dark th {
+    color: white;
+}
+
+body.dark table {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark th {
+    background: #334155;
+}
+
+body.dark td {
+    border-color: #475569;
+}
+
+body.dark .sidebar,
+body.dark .navbar {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark a {
+    color: white;
+}
+
+body.dark .task-btn,
+body.dark .project-btn,
+body.dark .finance-btn,
+body.dark .inventory-btn,
+body.dark .employee-submit-btn {
+    background: #2563eb;
+    color: white;
+}
+
+body.dark .task-card div,
+body.dark .project-card div,
+body.dark .invoice-card div,
+body.dark .inventory-card div {
+    color: #e2e8f0;
+}
+
+body.dark .ai-content {
+    background: #0f172a;
+    color: white;
+}
+
+body.dark .ai-chat-box {
+    background: #1e293b;
+}
+
+body.dark .ai-message {
+    background: #334155;
+    color: white;
+}
+
+body.dark .ai-input {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+body.dark .support-content {
+    background: #0f172a;
+    color: white;
+}
+
+body.dark .support-form {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+body.dark .support-input {
+    background: #334155;
+    color: white;
+    border: 1px solid #475569;
+}
+
+body.dark .support-card {
+    background: #1e293b;
+    color: white;
+}

@@ -1,0 +1,327 @@
+/* ========================================
+   CREATE PROJECT PAGE
+======================================== */
+
+/* PAGE */
+
+.create-project-page {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 40px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37,99,235,0.08),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            rgba(59,130,246,0.05),
+            transparent 30%
+        ),
+
+        #f4f7fb;
+
+    color: #111827;
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   CARD
+======================================== */
+
+.create-project-card {
+
+    width: 100%;
+
+    max-width: 700px;
+
+    padding: 35px;
+
+    border-radius: 28px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 12px 34px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   TITLE
+======================================== */
+
+.create-project-card h1 {
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    margin-bottom: 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+.create-project-card form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+/* ========================================
+   LABEL
+======================================== */
+
+.create-project-card label {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #374151;
+
+    margin-top: 5px;
+}
+
+/* ========================================
+   INPUTS
+======================================== */
+
+.create-project-card input,
+.create-project-card textarea,
+.create-project-card select {
+
+    width: 100%;
+
+    padding: 14px 16px;
+
+    border-radius: 16px;
+
+    border:
+        1px solid #d1d5db;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+/* TEXTAREA */
+
+.create-project-card textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+}
+
+/* FOCUS */
+
+.create-project-card input:focus,
+.create-project-card textarea:focus,
+.create-project-card select:focus {
+
+    border-color: #3b82f6;
+
+    box-shadow:
+        0 0 0 4px rgba(59,130,246,0.16);
+}
+
+/* PLACEHOLDER */
+
+.create-project-card input::placeholder,
+.create-project-card textarea::placeholder {
+
+    color: #9ca3af;
+}
+
+/* MULTI SELECT */
+
+.create-project-card select[multiple] {
+
+    min-height: 140px;
+
+    padding: 12px;
+}
+
+/* OPTIONS */
+
+.create-project-card select option {
+
+    background: white;
+
+    color: #111827;
+}
+
+/* ========================================
+   BUTTON
+======================================== */
+
+.create-project-card button {
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+
+    margin-top: 10px;
+
+    box-shadow:
+        0 12px 28px rgba(37,99,235,0.24);
+}
+
+.create-project-card button:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 18px 40px rgba(37,99,235,0.34);
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark .create-project-page {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #111827,
+            #1e293b
+        );
+
+    color: white;
+}
+
+body.dark .create-project-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.03)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 12px 34px rgba(0,0,0,0.3);
+}
+
+body.dark .create-project-card label {
+
+    color: #cbd5e1;
+}
+
+body.dark .create-project-card input,
+body.dark .create-project-card textarea,
+body.dark .create-project-card select {
+
+    border:
+        1px solid rgba(255,255,255,0.1);
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: white;
+}
+
+body.dark .create-project-card input::placeholder,
+body.dark .create-project-card textarea::placeholder {
+
+    color: #94a3b8;
+}
+
+body.dark .create-project-card select option {
+
+    background: #1e293b;
+
+    color: white;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .create-project-page {
+
+        padding: 20px;
+    }
+
+    .create-project-card {
+
+        padding: 25px;
+    }
+
+    .create-project-card h1 {
+
+        font-size: 26px;
+    }
+}

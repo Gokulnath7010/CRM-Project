@@ -1,0 +1,381 @@
+/* ========================================
+   CREATE CUSTOMER PAGE
+======================================== */
+
+/* PAGE */
+
+.create-customer-page {
+
+    min-height: 100vh;
+
+    padding: 32px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(59,130,246,0.08),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            rgba(147,51,234,0.05),
+            transparent 22%
+        ),
+
+        #f4f7fb;
+
+    color: #111827;
+
+    transition: all 0.3s ease;
+}
+
+.create-customer-container {
+
+    max-width: 1100px;
+
+    margin: auto;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.create-customer-header {
+
+    margin-bottom: 34px;
+}
+
+.create-customer-header h1 {
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.create-customer-header p {
+
+    color: #6b7280;
+
+    font-size: 15px;
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+.create-customer-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 28px;
+}
+
+.customer-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 24px;
+
+    padding: 30px;
+
+    border-radius: 28px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   FIELD
+======================================== */
+
+.customer-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.customer-field label {
+
+    font-size: 14px;
+
+    color: #374151;
+
+    font-weight: 600;
+}
+
+.customer-field input,
+.customer-field select {
+
+    height: 56px;
+
+    padding: 0 18px;
+
+    border-radius: 16px;
+
+    border:
+        1px solid #d1d5db;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+.customer-field input:focus,
+.customer-field select:focus {
+
+    border-color:
+        rgba(59,130,246,0.6);
+
+    box-shadow:
+        0 0 0 5px rgba(59,130,246,0.16);
+}
+
+.customer-field input::placeholder {
+
+    color: #9ca3af;
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.customer-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 18px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.cancel-customer-btn,
+.create-customer-submit-btn {
+
+    height: 56px;
+
+    padding: 0 28px;
+
+    border-radius: 18px;
+
+    border: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* CANCEL */
+
+.cancel-customer-btn {
+
+    background:
+        #f3f4f6;
+
+    color: #111827;
+
+    border:
+        1px solid #d1d5db;
+}
+
+.cancel-customer-btn:hover {
+
+    background:
+        #e5e7eb;
+}
+
+/* CREATE */
+
+.create-customer-submit-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: white;
+
+    box-shadow:
+        0 12px 28px rgba(37,99,235,0.24);
+}
+
+.create-customer-submit-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 18px 40px rgba(37,99,235,0.34);
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark .create-customer-page {
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(59,130,246,0.22),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            rgba(147,51,234,0.14),
+            transparent 22%
+        ),
+
+        linear-gradient(
+            135deg,
+            #020617,
+            #0b1120,
+            #111827
+        );
+
+    color: white;
+}
+
+body.dark .create-customer-header p {
+
+    color: #94a3b8;
+}
+
+body.dark .customer-grid {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.03)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.24);
+}
+
+body.dark .customer-field label {
+
+    color: #cbd5e1;
+}
+
+body.dark .customer-field input,
+body.dark .customer-field select {
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    background:
+        rgba(15,23,42,0.72);
+
+    color: white;
+}
+
+body.dark .customer-field input::placeholder {
+
+    color: #94a3b8;
+}
+
+body.dark .cancel-customer-btn {
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: white;
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+}
+
+body.dark .cancel-customer-btn:hover {
+
+    background:
+        rgba(255,255,255,0.14);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .create-customer-page {
+
+        padding: 20px;
+    }
+
+    .customer-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .customer-actions {
+
+        flex-direction: column;
+    }
+
+    .cancel-customer-btn,
+    .create-customer-submit-btn {
+
+        width: 100%;
+    }
+
+    .create-customer-header h1 {
+
+        font-size: 32px;
+    }
+}

@@ -1,0 +1,522 @@
+/* ========================================
+   PREMIUM ENTERPRISE CRM PIPELINE
+======================================== */
+
+/* PAGE */
+
+.pipeline-main {
+
+    min-height: 100vh;
+
+    padding: 30px;
+
+    overflow-x: auto;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37,99,235,0.08),
+            transparent 26%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            rgba(59,130,246,0.05),
+            transparent 28%
+        ),
+
+        #f4f7fb;
+
+    color: #111827;
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.pipeline-header {
+
+    margin-bottom: 30px;
+}
+
+.pipeline-header h1 {
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    margin-bottom: 8px;
+
+    letter-spacing: -1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.pipeline-header p {
+
+    color: #6b7280;
+
+    font-size: 15px;
+}
+
+/* ========================================
+   BOARD
+======================================== */
+
+.pipeline-board {
+
+    display: flex;
+
+    gap: 22px;
+
+    align-items: flex-start;
+
+    min-width: max-content;
+
+    padding-bottom: 20px;
+}
+
+/* ========================================
+   COLUMN
+======================================== */
+
+.pipeline-column {
+
+    width: 340px;
+
+    min-height: 500px;
+
+    border-radius: 26px;
+
+    padding: 18px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.08);
+
+    flex-shrink: 0;
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   COLUMN HEADER
+======================================== */
+
+.pipeline-column h2 {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    margin-bottom: 20px;
+
+    padding-bottom: 14px;
+
+    border-bottom:
+        1px solid #e5e7eb;
+
+    color: #111827;
+}
+
+/* ========================================
+   CARDS CONTAINER
+======================================== */
+
+.pipeline-cards {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+/* ========================================
+   LEAD CARD
+======================================== */
+
+.pipeline-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 18px;
+
+    border-radius: 20px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    transition: all 0.3s ease;
+
+    cursor: grab;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.08);
+}
+
+.pipeline-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #60a5fa
+        );
+}
+
+.pipeline-card:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 16px 34px rgba(0,0,0,0.12);
+}
+
+/* ========================================
+   CARD TOP
+======================================== */
+
+.pipeline-card-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 14px;
+}
+
+/* ========================================
+   AVATAR
+======================================== */
+
+.pipeline-avatar {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 18px;
+
+    font-weight: 800;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #60a5fa
+        );
+
+    color: white;
+
+    flex-shrink: 0;
+
+    box-shadow:
+        0 8px 20px rgba(37,99,235,0.24);
+}
+
+/* ========================================
+   LEAD TITLE
+======================================== */
+
+.pipeline-card-top h3 {
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    margin-bottom: 4px;
+
+    color: #111827;
+}
+
+.pipeline-card-top p {
+
+    color: #6b7280;
+
+    font-size: 12px;
+}
+
+/* ========================================
+   INFO
+======================================== */
+
+.pipeline-info {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 14px;
+}
+
+.pipeline-info div {
+
+    padding: 10px 12px;
+
+    border-radius: 12px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid #e5e7eb;
+
+    color: #374151;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+/* ========================================
+   DEAL VALUE
+======================================== */
+
+.deal-value {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    height: 34px;
+
+    min-width: 110px;
+
+    padding: 0 14px;
+
+    border-radius: 999px;
+
+    background:
+        rgba(34,197,94,0.14);
+
+    border:
+        1px solid rgba(34,197,94,0.18);
+
+    color: #16a34a;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+}
+
+/* ========================================
+   DRAGGING EFFECT
+======================================== */
+
+.pipeline-card:active {
+
+    cursor: grabbing;
+
+    transform: rotate(1deg);
+}
+
+/* ========================================
+   SCROLLBAR
+======================================== */
+
+.pipeline-main::-webkit-scrollbar {
+
+    height: 10px;
+}
+
+.pipeline-main::-webkit-scrollbar-track {
+
+    background:
+        rgba(0,0,0,0.05);
+
+    border-radius: 999px;
+}
+
+.pipeline-main::-webkit-scrollbar-thumb {
+
+    background:
+        rgba(59,130,246,0.3);
+
+    border-radius: 999px;
+}
+
+.pipeline-main::-webkit-scrollbar-thumb:hover {
+
+    background:
+        rgba(59,130,246,0.5);
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark .pipeline-main {
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(37,99,235,0.14),
+            transparent 26%
+        ),
+
+        radial-gradient(
+            circle at bottom right,
+            rgba(59,130,246,0.1),
+            transparent 28%
+        ),
+
+        linear-gradient(
+            135deg,
+            #020617,
+            #0f172a,
+            #111827
+        );
+
+    color: white;
+}
+
+body.dark .pipeline-header p,
+body.dark .pipeline-card-top p {
+
+    color: #94a3b8;
+}
+
+body.dark .pipeline-column {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.03)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.22);
+}
+
+body.dark .pipeline-column h2 {
+
+    border-bottom:
+        1px solid rgba(255,255,255,0.08);
+
+    color: white;
+}
+
+body.dark .pipeline-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,23,42,0.92),
+            rgba(30,41,59,0.84)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.22);
+}
+
+body.dark .pipeline-card-top h3 {
+
+    color: white;
+}
+
+body.dark .pipeline-info div {
+
+    background:
+        rgba(255,255,255,0.04);
+
+    border:
+        1px solid rgba(255,255,255,0.05);
+
+    color: #e2e8f0;
+}
+
+body.dark .pipeline-main::-webkit-scrollbar-track {
+
+    background:
+        rgba(255,255,255,0.04);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .pipeline-main {
+
+        padding: 20px;
+    }
+
+    .pipeline-column {
+
+        width: 300px;
+    }
+
+    .pipeline-header h1 {
+
+        font-size: 32px;
+    }
+}

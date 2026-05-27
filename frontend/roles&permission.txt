@@ -1,0 +1,166 @@
+# Zenjade ERP — Roles & Permissions
+
+## SUPER_ADMIN
+
+### Access
+
+* Dashboard
+* Leads
+* Pipeline
+* Employees
+* Attendance
+* Tasks
+* Projects
+* Team Chat
+* Reports
+* Inventory
+* Documents
+* Support
+* Activity
+* Notifications
+* AI Assistant
+* Finance
+* Customers
+* Profile
+
+### Permissions
+
+* Full system control
+* Create/Edit/Delete all modules
+* Manage all users & roles
+* Access analytics & reports
+* Configure ERP settings
+
+---
+
+# MANAGER
+
+### Access
+
+* Dashboard
+* Leads
+* Pipeline
+* Attendance
+* Tasks
+* Projects
+* Team Chat
+* Inventory
+* Documents
+* Support
+* Activity
+* Notifications
+* Profile
+
+### Permissions
+
+* Manage sales pipeline
+* Assign & manage tasks
+* View team activity
+* Manage projects
+* View inventory
+
+---
+
+# HR
+
+### Access
+
+* Dashboard
+* Employees
+* Attendance
+* Tasks
+* Projects
+* Documents
+* Support
+* Activity
+* Notifications
+* Profile
+
+### Permissions
+
+* Manage employees
+* Manage attendance
+* Upload HR documents
+* Assign employee tasks
+
+---
+
+# SALES
+
+### Access
+
+* Dashboard
+* Leads
+* Pipeline
+* Tasks
+* Projects
+* Team Chat
+* Documents
+* Activity
+* Notifications
+* Customers
+* Profile
+
+### Permissions
+
+* Manage leads
+* Update sales pipeline
+* Track deals
+* Manage customer data
+
+---
+
+# EMPLOYEE
+
+### Access
+
+* Dashboard
+* Tasks
+* Projects
+* Team Chat
+* Documents
+* Activity
+* Notifications
+* Profile
+
+### Permissions
+
+* View assigned tasks
+* Access project workspace
+* Upload/view documents
+
+---
+
+# SUPPORT
+
+### Access
+
+* Dashboard
+* Support
+* Tasks
+* Team Chat
+* Activity
+* Notifications
+* Profile
+
+### Permissions
+
+* Manage support tickets
+* Reply to customer issues
+* Track support requests
+
+---
+
+# VIEWER
+
+### Access
+
+* Dashboard
+* Notifications
+* Profile
+
+### Permissions
+
+* Read-only access
+* Cannot edit/delete data
+* Cannot manage modules

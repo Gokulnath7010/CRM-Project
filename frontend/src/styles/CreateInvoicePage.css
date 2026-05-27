@@ -1,0 +1,455 @@
+/* ========================================
+   CREATE INVOICE PAGE
+======================================== */
+
+/* PAGE */
+
+.create-invoice-page {
+
+    min-height: 100vh;
+
+    padding: 32px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(59,130,246,0.08),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            rgba(147,51,234,0.05),
+            transparent 22%
+        ),
+
+        #f4f7fb;
+
+    color: #111827;
+
+    transition: all 0.3s ease;
+}
+
+.create-invoice-container {
+
+    max-width: 1200px;
+
+    margin: auto;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.create-invoice-header {
+
+    margin-bottom: 34px;
+}
+
+.create-invoice-header h1 {
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.create-invoice-header p {
+
+    color: #6b7280;
+
+    font-size: 15px;
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+.create-invoice-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 28px;
+}
+
+.invoice-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 24px;
+
+    padding: 28px;
+
+    border-radius: 28px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   FIELD
+======================================== */
+
+.invoice-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+}
+
+.invoice-field label {
+
+    font-size: 14px;
+
+    color: #374151;
+
+    font-weight: 600;
+}
+
+.invoice-field input,
+.invoice-field select {
+
+    height: 56px;
+
+    padding: 0 18px;
+
+    border-radius: 16px;
+
+    border:
+        1px solid #d1d5db;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+.invoice-field input:focus,
+.invoice-field select:focus {
+
+    border-color:
+        rgba(59,130,246,0.6);
+
+    box-shadow:
+        0 0 0 5px rgba(59,130,246,0.16);
+}
+
+.invoice-field input::placeholder {
+
+    color: #9ca3af;
+}
+
+/* ========================================
+   SUMMARY
+======================================== */
+
+.invoice-total-card {
+
+    padding: 28px;
+
+    border-radius: 28px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+}
+
+.invoice-total-card h2 {
+
+    font-size: 24px;
+
+    margin-bottom: 24px;
+
+    color: #111827;
+}
+
+.summary-row,
+.summary-total {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 18px;
+
+    color: #4b5563;
+}
+
+.summary-total {
+
+    margin-top: 22px;
+
+    padding-top: 20px;
+
+    border-top:
+        1px solid #e5e7eb;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    color: #111827;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.invoice-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 18px;
+}
+
+.cancel-btn,
+.create-btn {
+
+    height: 56px;
+
+    padding: 0 28px;
+
+    border-radius: 18px;
+
+    border: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* CANCEL */
+
+.cancel-btn {
+
+    background:
+        #f3f4f6;
+
+    color: #111827;
+
+    border:
+        1px solid #d1d5db;
+}
+
+.cancel-btn:hover {
+
+    background:
+        #e5e7eb;
+}
+
+/* CREATE */
+
+.create-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: white;
+
+    box-shadow:
+        0 12px 28px rgba(37,99,235,0.24);
+}
+
+.create-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 18px 40px rgba(37,99,235,0.34);
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark .create-invoice-page {
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(59,130,246,0.22),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            rgba(147,51,234,0.14),
+            transparent 22%
+        ),
+
+        linear-gradient(
+            135deg,
+            #020617,
+            #0b1120,
+            #111827
+        );
+
+    color: white;
+}
+
+body.dark .create-invoice-header p {
+
+    color: #94a3b8;
+}
+
+body.dark .invoice-grid,
+body.dark .invoice-total-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.03)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.24);
+}
+
+body.dark .invoice-field label {
+
+    color: #cbd5e1;
+}
+
+body.dark .invoice-field input,
+body.dark .invoice-field select {
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    background:
+        rgba(15,23,42,0.72);
+
+    color: white;
+}
+
+body.dark .invoice-field input::placeholder {
+
+    color: #94a3b8;
+}
+
+body.dark .invoice-total-card h2,
+body.dark .summary-total {
+
+    color: white;
+}
+
+body.dark .summary-row {
+
+    color: #cbd5e1;
+}
+
+body.dark .summary-total {
+
+    border-top:
+        1px solid rgba(255,255,255,0.08);
+}
+
+body.dark .cancel-btn {
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: white;
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+}
+
+body.dark .cancel-btn:hover {
+
+    background:
+        rgba(255,255,255,0.14);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .create-invoice-page {
+
+        padding: 20px;
+    }
+
+    .invoice-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .invoice-actions {
+
+        flex-direction: column;
+    }
+
+    .cancel-btn,
+    .create-btn {
+
+        width: 100%;
+    }
+
+    .create-invoice-header h1 {
+
+        font-size: 32px;
+    }
+}

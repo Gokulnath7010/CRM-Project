@@ -1,0 +1,109 @@
+.profile-layout {
+    display: flex;
+}
+
+.profile-content {
+    flex: 1;
+    background: #f8fafc;
+    min-height: 100vh;
+}
+
+.profile-container {
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.profile-card {
+    background: white;
+    width: 450px;
+    border-radius: 24px;
+    padding: 35px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+}
+
+.profile-top {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-image,
+.profile-placeholder {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    margin: auto;
+    margin-bottom: 18px;
+}
+
+.profile-image {
+    object-fit: cover;
+}
+
+.profile-placeholder {
+    background: #2563eb;
+    color: white;
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.role-badge {
+    background: #2563eb;
+    color: white;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 30px;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.info-item {
+    background: #f1f5f9;
+    padding: 16px;
+    border-radius: 14px;
+}
+
+.info-item span {
+    display: block;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.edit-profile-btn {
+    width: 100%;
+    margin-top: 28px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+body.dark .profile-content {
+    background: #0f172a;
+}
+
+body.dark .profile-card {
+    background: #1e293b;
+    color: white;
+}
+
+body.dark .info-item {
+    background: #334155;
+}
+
+body.dark .info-item span {
+    color: #cbd5e1;
+}

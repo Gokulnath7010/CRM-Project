@@ -1,0 +1,441 @@
+/* ========================================
+   PREMIUM UPLOAD DOCUMENT PAGE
+======================================== */
+
+/* PAGE */
+
+.upload-document-page {
+
+    min-height: 100vh;
+
+    padding: 32px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(59,130,246,0.08),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            rgba(147,51,234,0.05),
+            transparent 22%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            rgba(14,165,233,0.05),
+            transparent 26%
+        ),
+
+        #f4f7fb;
+
+    color: #111827;
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   CONTAINER
+======================================== */
+
+.upload-document-container {
+
+    max-width: 900px;
+
+    margin: auto;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.upload-document-header {
+
+    margin-bottom: 34px;
+}
+
+.upload-document-header h1 {
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
+
+    letter-spacing: -1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.upload-document-header p {
+
+    color: #6b7280;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+}
+
+/* ========================================
+   FORM
+======================================== */
+
+.upload-document-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 28px;
+
+    padding: 34px;
+
+    border-radius: 30px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 14px 38px rgba(0,0,0,0.08);
+
+    transition: all 0.3s ease;
+}
+
+/* ========================================
+   FIELD
+======================================== */
+
+.document-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.document-field label {
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #374151;
+}
+
+/* ========================================
+   INPUT
+======================================== */
+
+.document-field input {
+
+    height: 58px;
+
+    padding: 0 18px;
+
+    border-radius: 18px;
+
+    border:
+        1px solid #d1d5db;
+
+    background: white;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+.document-field input:focus {
+
+    border-color:
+        rgba(59,130,246,0.6);
+
+    box-shadow:
+        0 0 0 5px rgba(59,130,246,0.16);
+}
+
+.document-field input::placeholder {
+
+    color: #9ca3af;
+}
+
+/* ========================================
+   FILE INPUT
+======================================== */
+
+.document-file-input {
+
+    padding: 16px !important;
+
+    height: auto !important;
+
+    cursor: pointer;
+}
+
+.document-file-input::-webkit-file-upload-button {
+
+    border: none;
+
+    padding: 12px 18px;
+
+    margin-right: 16px;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+.document-file-input::-webkit-file-upload-button:hover {
+
+    opacity: 0.9;
+}
+
+/* ========================================
+   ACTIONS
+======================================== */
+
+.document-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 18px;
+
+    margin-top: 10px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.cancel-document-btn,
+.upload-document-submit-btn {
+
+    height: 56px;
+
+    padding: 0 30px;
+
+    border-radius: 18px;
+
+    border: none;
+
+    font-size: 14px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.3s ease;
+}
+
+/* CANCEL */
+
+.cancel-document-btn {
+
+    background:
+        #f3f4f6;
+
+    color: #111827;
+
+    border:
+        1px solid #d1d5db;
+}
+
+.cancel-document-btn:hover {
+
+    background:
+        #e5e7eb;
+
+    transform:
+        translateY(-2px);
+}
+
+/* UPLOAD */
+
+.upload-document-submit-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #3b82f6
+        );
+
+    color: white;
+
+    box-shadow:
+        0 12px 28px rgba(37,99,235,0.24);
+}
+
+.upload-document-submit-btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 18px 40px rgba(37,99,235,0.34);
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark .upload-document-page {
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(59,130,246,0.22),
+            transparent 24%
+        ),
+
+        radial-gradient(
+            circle at top right,
+            rgba(147,51,234,0.14),
+            transparent 22%
+        ),
+
+        radial-gradient(
+            circle at bottom left,
+            rgba(14,165,233,0.12),
+            transparent 26%
+        ),
+
+        linear-gradient(
+            135deg,
+            #020617 0%,
+            #0b1120 35%,
+            #111827 100%
+        );
+
+    color: white;
+}
+
+body.dark .upload-document-header p {
+
+    color: #94a3b8;
+}
+
+body.dark .upload-document-form {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.03)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 14px 38px rgba(0,0,0,0.28);
+}
+
+body.dark .document-field label {
+
+    color: #cbd5e1;
+}
+
+body.dark .document-field input {
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    background:
+        rgba(15,23,42,0.72);
+
+    color: white;
+}
+
+body.dark .document-field input::placeholder {
+
+    color: #94a3b8;
+}
+
+body.dark .cancel-document-btn {
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: white;
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+}
+
+body.dark .cancel-document-btn:hover {
+
+    background:
+        rgba(255,255,255,0.14);
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .upload-document-page {
+
+        padding: 20px;
+    }
+
+    .upload-document-header h1 {
+
+        font-size: 32px;
+    }
+
+    .upload-document-form {
+
+        padding: 24px;
+    }
+
+    .document-actions {
+
+        flex-direction: column;
+    }
+
+    .cancel-document-btn,
+    .upload-document-submit-btn {
+
+        width: 100%;
+    }
+}
