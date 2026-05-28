@@ -1,0 +1,196 @@
+.analytics-page {
+
+    min-height: 100vh;
+
+    padding: 32px;
+
+    background:
+        #f4f7fb;
+}
+
+/* HEADER */
+
+.analytics-header {
+
+    margin-bottom: 32px;
+}
+
+.analytics-header h1 {
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+    margin-bottom: 10px;
+}
+
+.analytics-header p {
+
+    color: #6b7280;
+}
+
+/* KPI GRID */
+
+.analytics-kpi-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, 1fr);
+
+    gap: 24px;
+
+    margin-bottom: 32px;
+}
+
+/* KPI CARD */
+
+.analytics-kpi-card {
+
+    padding: 28px;
+
+    border-radius: 28px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.05);
+}
+
+.analytics-kpi-card h3 {
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    margin-bottom: 14px;
+}
+
+.analytics-kpi-card h2 {
+
+    font-size: 34px;
+
+    font-weight: 800;
+}
+
+/* GRID */
+
+.analytics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 24px;
+}
+
+/* CARD */
+
+.analytics-chart-card {
+
+    padding: 28px;
+
+    border-radius: 28px;
+
+    background: white;
+
+    border:
+        1px solid #e5e7eb;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,0.05);
+}
+
+.analytics-chart-card h2 {
+
+    font-size: 20px;
+
+    margin-bottom: 24px;
+}
+
+/* WIDE */
+
+.analytics-wide-card {
+
+    grid-column: 1 / -1;
+}
+
+/* DARK MODE */
+
+body.dark .analytics-page {
+
+    background:
+        linear-gradient(
+            135deg,
+            #020617,
+            #0f172a,
+            #111827
+        );
+}
+
+body.dark .analytics-kpi-card,
+body.dark .analytics-chart-card {
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,0.08),
+            rgba(255,255,255,0.03)
+        );
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(22px);
+}
+
+body.dark .analytics-header h1,
+body.dark .analytics-kpi-card h2,
+body.dark .analytics-chart-card h2 {
+
+    color: white;
+}
+
+body.dark .analytics-header p,
+body.dark .analytics-kpi-card h3 {
+
+    color: #94a3b8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+
+    .analytics-kpi-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .analytics-page {
+
+        padding: 20px;
+    }
+
+    .analytics-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-kpi-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-header h1 {
+
+        font-size: 32px;
+    }
+}

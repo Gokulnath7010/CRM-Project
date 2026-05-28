@@ -133,6 +133,30 @@ function LeadsPage() {
             0
         );
 
+        const handleDeleteLead =
+            async (id) => {
+
+            const confirmed =
+                window.confirm(
+                    "Delete this lead?"
+                );
+
+            if (!confirmed) return;
+
+            try {
+
+                await api.delete(
+                    `leads/${id}/`
+                );
+
+                fetchLeads();
+
+            } catch (error) {
+
+                console.log(error);
+            }
+        };
+
     return (
 
         <div className="leads-page">
@@ -328,26 +352,45 @@ function LeadsPage() {
 
                                 <div className="lead-card-top">
 
-                                    <div className="lead-avatar">
+                                    <div className="lead-card-user">
 
-                                        {
-                                            lead.name
-                                                ?.charAt(0)
+                                        <div className="lead-avatar">
+
+                                            {
+                                                lead.name
+                                                    ?.charAt(0)
+                                            }
+
+                                        </div>
+
+                                        <div>
+
+                                            <h2>
+                                                {lead.name}
+                                            </h2>
+
+                                            <p>
+                                                {lead.company}
+                                            </p>
+
+                                        </div>
+
+                                    </div>
+
+                                    <button
+
+                                        className="lead-edit-btn"
+
+                                        onClick={() =>
+                                            navigate(
+                                                `/leads/edit/${lead.id}`
+                                            )
                                         }
+                                    >
 
-                                    </div>
+                                        Edit
 
-                                    <div>
-
-                                        <h2>
-                                            {lead.name}
-                                        </h2>
-
-                                        <p>
-                                            {lead.company}
-                                        </p>
-
-                                    </div>
+                                    </button>
 
                                 </div>
 
@@ -395,6 +438,8 @@ function LeadsPage() {
                                     }
 
                                 </div>
+
+                            
 
                             </div>
 

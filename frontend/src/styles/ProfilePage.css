@@ -59,6 +59,8 @@
     margin-top: 10px;
     font-size: 14px;
     font-weight: bold;
+    align-items: center;
+    justify-content: center;
 }
 
 .profile-info {

@@ -1,11 +1,34 @@
 import {
+    useEffect,
+    useState,
+} from "react";
+
+import {
     NavLink,
     useNavigate,
 } from "react-router-dom";
 
 import {
-    useState,
-} from "react";
+
+    LayoutDashboard,
+    Users,
+    UserPlus,
+    Briefcase,
+    FolderKanban,
+    ClipboardList,
+    CalendarCheck,
+    FileText,
+    Bell,
+    LogOut,
+    MessageCircle,
+    Bot,
+    ChartColumn,
+    Boxes,
+    Wallet,
+    Headset,
+    Menu,
+
+} from "lucide-react";
 
 import "../styles/Sidebar.css";
 
@@ -17,239 +40,48 @@ function Sidebar() {
     const [collapsed, setCollapsed] =
         useState(false);
 
-    // SAFE LOCAL STORAGE READS
+    const [user, setUser] =
+        useState(null);
 
-    const role = (
-        localStorage.getItem("role") || ""
-    ).trim() .toUpperCase();
+    useEffect(() => {
 
-    const username =
-        localStorage.getItem("username") || "";
+        const storedUser =
+            localStorage.getItem(
+                "user"
+            );
 
-    const profilePicture =
-        localStorage.getItem(
-            "profile_picture"
-        ) || "";
+        if (storedUser) {
 
-    // DEBUG
+            setUser(
+                JSON.parse(storedUser)
+            );
+        }
 
-    console.log("ROLE =", role);
+    }, []);
 
-    // MENU CONFIG
+    const logout = () => {
 
-    const menuItems = [
+        localStorage.clear();
 
-        {
-            path: "/dashboard",
-            label: "Dashboard",
-            icon: "📊",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-                "HR",
-                "SUPPORT",
-                "EMPLOYEE",
-                "VIEWER",
-            ],
-        },
+        navigate("/login");
+    };
 
-        {
-            path: "/users",
-            label: "Users",
-            icon: "🧑‍💼",
-            roles: [
-                "SUPERADMIN",
-            ],
-        },
+    const role =
+        user?.role;
 
-        {
-            path: "/leads",
-            label: "Leads",
-            icon: "🧲",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-            ],
-        },
+    const hasAccess =
+        (roles) => {
 
-        {
-            path: "/pipeline",
-            label: "Pipeline",
-            icon: "📈",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-            ],
-        },
+            if (
+                role ===
+                "SUPERADMIN"
+            ) {
 
-        {
-            path: "/employees",
-            label: "Employees",
-            icon: "👥",
-            roles: [
-                "SUPERADMIN",
-                "HR",
-            ],
-        },
+                return true;
+            }
 
-        {
-            path: "/attendance",
-            label: "Attendance",
-            icon: "📅",
-            roles: [
-                "SUPERADMIN",
-                "HR",
-                "MANAGER",
-            ],
-        },
-
-        {
-            path: "/tasks",
-            label: "Tasks",
-            icon: "✅",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-                "HR",
-                "SUPPORT",
-                "EMPLOYEE",
-            ],
-        },
-
-        {
-            path: "/projects",
-            label: "Projects",
-            icon: "🚀",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-                "HR",
-                "SUPPORT",
-                "EMPLOYEE",
-            ],
-        },
-
-        {
-            path: "/customers",
-            label: "Customers",
-            icon: "👤",
-            roles: [
-                "SUPERADMIN",
-                "SALES",
-            ],
-        },
-
-        {
-            path: "/chat",
-            label: "Team Chat",
-            icon: "💬",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-                "HR",
-                "SUPPORT",
-                "EMPLOYEE",
-            ],
-        },
-
-        {
-            path: "/reports",
-            label: "Reports",
-            icon: "📑",
-            roles: [
-                "SUPERADMIN",
-            ],
-        },
-
-        {
-            path: "/inventory",
-            label: "Inventory",
-            icon: "📦",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-            ],
-        },
-
-        {
-            path: "/documents",
-            label: "Documents",
-            icon: "📁",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-                "HR",
-                "SUPPORT",
-                "EMPLOYEE",
-            ],
-        },
-
-        {
-            path: "/finance",
-            label: "Finance",
-            icon: "💰",
-            roles: [
-                "SUPERADMIN",
-            ],
-        },
-
-        {
-            path: "/support",
-            label: "Support",
-            icon: "🛟",
-            roles: [
-                "SUPERADMIN",
-                "SUPPORT",
-            ],
-        },
-
-        {
-            path: "/activity",
-            label: "Activity",
-            icon: "⚡",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-                "HR",
-                "SUPPORT",
-                "EMPLOYEE",
-            ],
-        },
-
-        {
-            path: "/notifications",
-            label: "Notifications",
-            icon: "🔔",
-            roles: [
-                "SUPERADMIN",
-                "MANAGER",
-                "SALES",
-                "HR",
-                "SUPPORT",
-                "EMPLOYEE",
-                "VIEWER",
-            ],
-        },
-
-        {
-            path: "/ai-assistant",
-            label: "AI Assistant",
-            icon: "🤖",
-            roles: [
-                "SUPERADMIN",
-            ],
-        },
-
-        
-    ];
+            return roles.includes(role);
+        };
 
     return (
 
@@ -261,124 +93,314 @@ function Sidebar() {
             }
         >
 
-            {/* TOGGLE */}
+            <div className="sidebar-top">
 
-            <button
-                className="sidebar-toggle"
+                <button
+                    className="sidebar-toggle"
+                    onClick={() =>
+                        setCollapsed(!collapsed)
+                    }
+                >
 
-                onClick={() =>
-                    setCollapsed(
-                        !collapsed
-                    )
-                }
-            >
+                    <Menu size={20} />
 
-                {
-                    collapsed
-                        ? "➡"
-                        : "⬅"
-                }
-
-            </button>
-
-            {/* PROFILE */}
-
-            <div
-                className="sidebar-profile"
-
-                onClick={() =>
-                    navigate("/profile")
-                }
-            >
-
-                {
-                    profilePicture ? (
-
-                        <img
-                            src={profilePicture}
-                            alt="Profile"
-                            className="sidebar-avatar"
-                        />
-
-                    ) : (
-
-                        <div className="sidebar-avatar-placeholder">
-
-                            {
-                                username
-                                    ?.charAt(0)
-                                    ?.toUpperCase()
-                            }
-
-                        </div>
-                    )
-                }
-
-                {
-                    !collapsed && (
-
-                        <>
-
-                            <h3>
-                                {username}
-                            </h3>
-
-                            <p>
-                                {role}
-                            </p>
-
-                        </>
-
-                    )
-                }
+                </button>
 
             </div>
 
-            {/* NAVIGATION */}
+            <div className="sidebar-scroll">
 
-            <div className="sidebar-nav">
+                <div
+                    className="sidebar-profile"
+                    onClick={() =>
+                        navigate("/profile")
+                    }
+                >
 
-                {
-                    menuItems
+                    {
 
-                        .filter((item) =>
+                        user?.profile_picture ? (
 
-                            item.roles.includes(role)
-                        )
+                            <img
+                                src={`http://127.0.0.1:8000${user.profile_picture}`}
+                                alt="Profile"
+                                className="sidebar-profile-image"
+                            />
 
-                        .map((item) => (
+                        ) : (
 
-                            <NavLink
-                                key={item.path}
-
-                                to={item.path}
-
-                                className={({ isActive }) =>
-
-                                    isActive
-                                        ? "active"
-                                        : ""
-                                }
-                            >
-
-                                <span>
-                                    {item.icon}
-                                </span>
+                            <div className="sidebar-profile-placeholder">
 
                                 {
-                                    !collapsed && (
-
-                                        <span>
-                                            {item.label}
-                                        </span>
-
-                                    )
+                                    user?.username
+                                        ?.charAt(0)
+                                        ?.toUpperCase()
                                 }
 
-                            </NavLink>
+                            </div>
+                        )
+                    }
 
-                        ))
-                }
+                    {
+                        !collapsed && (
+                            <>
+                                <h3>
+                                    {user?.username}
+                                </h3>
+
+                                <span>
+                                    {role}
+                                </span>
+                            </>
+                        )
+                    }
+
+                </div>
+
+                <div className="sidebar-menu">
+
+                    <NavLink
+                        to="/dashboard"
+                        className="sidebar-link"
+                    >
+                        <LayoutDashboard size={20} />
+
+                        {
+                            !collapsed &&
+                            "Dashboard"
+                        }
+                    </NavLink>
+
+                    {
+                        hasAccess([
+                            "SUPERADMIN"
+                        ]) && (
+
+                            <NavLink
+                                to="/users"
+                                className="sidebar-link"
+                            >
+                                <Users size={20} />
+
+                                {
+                                    !collapsed &&
+                                    "Users"
+                                }
+                            </NavLink>
+                        )
+                    }
+
+                    {
+                        hasAccess([
+                            "SALES",
+                            "MANAGER",
+                        ]) && (
+
+                            <>
+                                <NavLink
+                                    to="/leads"
+                                    className="sidebar-link"
+                                >
+                                    <UserPlus size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Leads"
+                                    }
+                                </NavLink>
+
+                                <NavLink
+                                    to="/pipeline"
+                                    className="sidebar-link"
+                                >
+                                    <FolderKanban size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Pipeline"
+                                    }
+                                </NavLink>
+                            </>
+                        )
+                    }
+
+                    {
+                        hasAccess([
+                            "HR"
+                        ]) && (
+
+                            <>
+                                <NavLink
+                                    to="/employees"
+                                    className="sidebar-link"
+                                >
+                                    <Briefcase size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Employees"
+                                    }
+                                </NavLink>
+
+                                <NavLink
+                                    to="/attendance"
+                                    className="sidebar-link"
+                                >
+                                    <CalendarCheck size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Attendance"
+                                    }
+                                </NavLink>
+                            </>
+                        )
+                    }
+
+                    <NavLink
+                        to="/projects"
+                        className="sidebar-link"
+                    >
+                        <FolderKanban size={20} />
+
+                        {
+                            !collapsed &&
+                            "Projects"
+                        }
+                    </NavLink>
+
+                    <NavLink
+                        to="/tasks"
+                        className="sidebar-link"
+                    >
+                        <ClipboardList size={20} />
+
+                        {
+                            !collapsed &&
+                            "Tasks"
+                        }
+                    </NavLink>
+
+                    <NavLink
+                        to="/documents"
+                        className="sidebar-link"
+                    >
+                        <FileText size={20} />
+
+                        {
+                            !collapsed &&
+                            "Documents"
+                        }
+                    </NavLink>
+
+                    <NavLink
+                        to="/chat"
+                        className="sidebar-link"
+                    >
+                        <MessageCircle size={20} />
+
+                        {
+                            !collapsed &&
+                            "Chat"
+                        }
+                    </NavLink>
+
+                    <NavLink
+                        to="/activity"
+                        className="sidebar-link"
+                    >
+                        <Bell size={20} />
+
+                        {
+                            !collapsed &&
+                            "Activity"
+                        }
+                    </NavLink>
+
+                    {
+                        hasAccess([
+                            "SUPERADMIN"
+                        ]) && (
+
+                            <>
+                                <NavLink
+                                    to="/reports"
+                                    className="sidebar-link"
+                                >
+                                    <ChartColumn size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Reports"
+                                    }
+                                </NavLink>
+
+                                <NavLink
+                                    to="/inventory"
+                                    className="sidebar-link"
+                                >
+                                    <Boxes size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Inventory"
+                                    }
+                                </NavLink>
+
+                                <NavLink
+                                    to="/finance"
+                                    className="sidebar-link"
+                                >
+                                    <Wallet size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Finance"
+                                    }
+                                </NavLink>
+
+                                <NavLink
+                                    to="/support"
+                                    className="sidebar-link"
+                                >
+                                    <Headset size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "Support"
+                                    }
+                                </NavLink>
+
+                                <NavLink
+                                    to="/ai-assistant"
+                                    className="sidebar-link"
+                                >
+                                    <Bot size={20} />
+
+                                    {
+                                        !collapsed &&
+                                        "AI Assistant"
+                                    }
+                                </NavLink>
+                            </>
+                        )
+                    }
+
+                </div>
+
+                <button
+                    className="sidebar-logout-btn"
+                    onClick={logout}
+                >
+
+                    <LogOut size={20} />
+
+                    {
+                        !collapsed &&
+                        "Logout"
+                    }
+
+                </button>
 
             </div>
 

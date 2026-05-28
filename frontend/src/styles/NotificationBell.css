@@ -1,0 +1,197 @@
+.notification-wrapper {
+
+    position: relative;
+}
+
+/* BELL */
+
+.notification-bell {
+
+    position: relative;
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 16px;
+
+    border:
+        1px solid #dbe4f0;
+
+    background: white;
+
+    color: #0f172a;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.notification-bell:hover {
+
+    background:
+        #f8fafc;
+}
+
+/* COUNT */
+
+.notification-count {
+
+    position: absolute;
+
+    top: -4px;
+
+    right: -4px;
+
+    width: 22px;
+
+    height: 22px;
+
+    border-radius: 50%;
+
+    background: #ef4444;
+
+    color: white;
+
+    font-size: 12px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+/* DROPDOWN */
+
+.notification-dropdown {
+
+    position: absolute;
+
+    right: 0;
+
+    top: 64px;
+
+    width: 340px;
+
+    padding: 20px;
+
+    border-radius: 24px;
+
+    background: white;
+
+    border:
+        1px solid #e2e8f0;
+
+    box-shadow:
+        0 20px 44px rgba(0,0,0,0.12);
+
+    z-index: 999;
+}
+
+.notification-dropdown h3 {
+
+    margin-bottom: 18px;
+
+    color: #0f172a;
+}
+
+.notification-item {
+
+    padding: 14px;
+
+    border-radius: 14px;
+
+    margin-bottom: 12px;
+
+    background:
+        #f8fafc;
+
+    border:
+        1px solid #e2e8f0;
+}
+
+.notification-item h4 {
+
+    font-size: 14px;
+
+    margin-bottom: 6px;
+
+    color: #0f172a;
+}
+
+.notification-item p {
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+.empty-notifications {
+
+    color: #64748b;
+}
+
+/* ========================================
+   DARK MODE
+======================================== */
+
+body.dark .notification-bell {
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    background:
+        rgba(255,255,255,0.08);
+
+    color: white;
+}
+
+body.dark .notification-bell:hover {
+
+    background:
+        rgba(255,255,255,0.12);
+}
+
+body.dark .notification-dropdown {
+
+    background:
+        #111827;
+
+    border:
+        1px solid rgba(255,255,255,0.08);
+
+    box-shadow:
+        0 20px 44px rgba(0,0,0,0.34);
+}
+
+body.dark .notification-dropdown h3 {
+
+    color: white;
+}
+
+body.dark .notification-item {
+
+    background:
+        rgba(255,255,255,0.05);
+
+    border:
+        1px solid rgba(255,255,255,0.06);
+}
+
+body.dark .notification-item h4 {
+
+    color: white;
+}
+
+body.dark .notification-item p {
+
+    color: #94a3b8;
+}
+
+body.dark .empty-notifications {
+
+    color: #94a3b8;
+}

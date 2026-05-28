@@ -10,9 +10,9 @@ import RoleProtectedRoute from "./routes/RoleProtectedRoute";
 import MainLayout from "./layouts/MainLayout";
 
 import LoginPage from "./pages/LoginPage";
-import DashboardPage from "./pages/DashboardPage";
+import DashboardPage from "./pages/dashboard/DashboardPage";
 import LeadsPage from "./pages/leads/LeadsPage";
-import PipelinePage from "./pages/PipelinePage";
+import PipelinePage from "./pages/leads/PipelinePage";
 import EmployeesPage from "./pages/employees/EmployeesPage";
 import AttendancePage from "./pages/attendance/AttendancePage";
 import TasksPage from "./pages/tasks/TasksPage";
@@ -21,7 +21,7 @@ import ChatPage from "./pages/ChatPage";
 import ReportsPage from "./pages/ReportsPage";
 import InventoryPage from "./pages/inventory/InventoryPage";
 import SupportPage from "./pages/support/SupportPage";
-import ActivityPage from "./pages/ActivityPage";
+import ActivityPage from "./pages/activity/ActivityPage";
 import NotificationsPage from "./pages/NotificationsPage";
 import ProfilePage from "./pages/profile/ProfilePage";
 import EditProfilePage from "./pages/profile/EditProfilePage";
@@ -41,6 +41,8 @@ import CreateLeadPage from "./pages/leads/CreateLeadPage";
 import MarkAttendancePage from "./pages/attendance/MarkAttendancePage";
 import CreateTaskPage from "./pages/tasks/CreateTaskPage";
 import CreateTicketPage from "./pages/support/CreateTicketPage";
+import EditLeadPage from "./pages/Leads/EditLeadPage";
+import AnalyticsDashboard from "./pages/dashboard/AnalyticsDashboard";
 
 function App() {
 
@@ -164,10 +166,38 @@ function App() {
                 />
 
                 <Route
+
+                    path="/analytics"
+
+                    element={
+
+                        <ProtectedRoute>
+
+                            <AnalyticsDashboard />
+
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
                     path="/leads/create"
                     element={
                         <ProtectedRoute>
                             <CreateLeadPage />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+
+                    path="/leads/edit/:id"
+
+                    element={
+
+                        <ProtectedRoute>
+
+                            <EditLeadPage />
+
                         </ProtectedRoute>
                     }
                 />

@@ -4,131 +4,103 @@ import {
 } from "react";
 
 import {
+
+    Users,
+    Briefcase,
+    TrendingUp,
+    CheckCircle,
+    ArrowUpRight,
+
+} from "lucide-react";
+
+import {
+
+    ResponsiveContainer,
     BarChart,
     Bar,
     XAxis,
     YAxis,
     Tooltip,
-    ResponsiveContainer,
+    CartesianGrid,
     PieChart,
     Pie,
     Cell,
+    LineChart,
+    Line,
+
 } from "recharts";
 
-import api from "../api/axios";
+import api from "../../api/axios";
 
-import "../styles/DashboardPage.css";
+import "../../styles/DashboardPage.css";
 
 function DashboardPage() {
 
     const username =
-        localStorage.getItem(
-            "username"
-        );
+        localStorage.getItem("username");
 
     const role =
-        localStorage.getItem(
-            "role"
-        );
+        localStorage.getItem("role");
 
     const [stats, setStats] =
         useState({
 
             employees: 0,
-
             projects: 0,
-
             leads: 0,
-
             attendance: 92,
         });
 
     useEffect(() => {
 
-        fetchDashboardData();
+        fetchDashboard();
 
     }, []);
 
-    const fetchDashboardData =
+    const fetchDashboard =
         async () => {
 
-            try {
+        try {
 
-                const [
+            const [
 
-                    employees,
+                employees,
+                projects,
+                leads,
 
-                    projects,
+            ] = await Promise.all([
 
-                    leads,
+                api.get("employees/"),
+                api.get("projects/"),
+                api.get("leads/"),
 
-                ] = await Promise.all([
+            ]);
 
-                    api.get(
-                        "employees/"
-                    ),
+            setStats({
 
-                    api.get(
-                        "projects/"
-                    ),
+                employees:
+                    employees.data.length,
 
-                    api.get(
-                        "leads/"
-                    ),
-                ]);
+                projects:
+                    projects.data.length,
 
-                setStats({
+                leads:
+                    leads.data.length,
 
-                    employees:
-                        employees.data.length,
+                attendance: 92,
+            });
 
-                    projects:
-                        projects.data.length,
+        } catch (error) {
 
-                    leads:
-                        leads.data.length,
+            console.log(error);
+        }
+    };
 
-                    attendance: 92,
-                });
-
-            } catch (error) {
-
-                console.log(error);
-            }
-        };
-
-    const projectChartData = [
-
-        {
-            name: "Planning",
-            value: 4,
-        },
-
-        {
-            name: "In Progress",
-            value: 7,
-        },
-
-        {
-            name: "Completed",
-            value: 12,
-        },
-    ];
-
-    const COLORS = [
-
-        "#facc15",
-
-        "#3b82f6",
-
-        "#4ade80",
-    ];
-
-    const employeeGrowthData = [
+    const employeeData = [
 
         {
             month: "Jan",
-            employees: 10,
+            employees: 12,
         },
 
         {
@@ -138,7 +110,7 @@ function DashboardPage() {
 
         {
             month: "Mar",
-            employees: 26,
+            employees: 24,
         },
 
         {
@@ -148,12 +120,70 @@ function DashboardPage() {
 
         {
             month: "May",
-            employees: 41,
+            employees: 44,
         },
 
         {
             month: "Jun",
-            employees: 55,
+            employees: 58,
+        },
+    ];
+
+    const projectData = [
+
+        {
+            name: "Planning",
+            value: 5,
+        },
+
+        {
+            name: "In Progress",
+            value: 12,
+        },
+
+        {
+            name: "Completed",
+            value: 18,
+        },
+    ];
+
+    const COLORS = [
+
+        "#facc15",
+        "#2563eb",
+        "#22c55e",
+    ];
+
+    const revenueData = [
+
+        {
+            month: "Jan",
+            revenue: 4000,
+        },
+
+        {
+            month: "Feb",
+            revenue: 6500,
+        },
+
+        {
+            month: "Mar",
+            revenue: 8500,
+        },
+
+        {
+            month: "Apr",
+            revenue: 12000,
+        },
+
+        {
+            month: "May",
+            revenue: 15500,
+        },
+
+        {
+            month: "Jun",
+            revenue: 22000,
         },
     ];
 
@@ -180,7 +210,7 @@ function DashboardPage() {
 
                         {role}
                         {" "}
-                        • Enterprise Control Center
+                        • Enterprise Command Center
 
                     </p>
 
@@ -197,14 +227,16 @@ function DashboardPage() {
 
             </div>
 
-            {/* KPI CARDS */}
+            {/* KPI */}
 
             <div className="dashboard-stats-grid">
 
                 <div className="dashboard-stat-card">
 
                     <div className="stat-icon">
-                        👥
+
+                        <Users size={28} />
+
                     </div>
 
                     <h3>
@@ -215,12 +247,22 @@ function DashboardPage() {
                         {stats.employees}
                     </h2>
 
+                    <div className="kpi-trend positive">
+
+                        <ArrowUpRight size={14} />
+
+                        12.4%
+
+                    </div>
+
                 </div>
 
                 <div className="dashboard-stat-card">
 
                     <div className="stat-icon">
-                        📁
+
+                        <Briefcase size={28} />
+
                     </div>
 
                     <h3>
@@ -231,12 +273,22 @@ function DashboardPage() {
                         {stats.projects}
                     </h2>
 
+                    <div className="kpi-trend positive">
+
+                        <ArrowUpRight size={14} />
+
+                        8.2%
+
+                    </div>
+
                 </div>
 
                 <div className="dashboard-stat-card">
 
                     <div className="stat-icon">
-                        📈
+
+                        <TrendingUp size={28} />
+
                     </div>
 
                     <h3>
@@ -247,12 +299,22 @@ function DashboardPage() {
                         {stats.leads}
                     </h2>
 
+                    <div className="kpi-trend positive">
+
+                        <ArrowUpRight size={14} />
+
+                        16.8%
+
+                    </div>
+
                 </div>
 
                 <div className="dashboard-stat-card">
 
                     <div className="stat-icon">
-                        ✅
+
+                        <CheckCircle size={28} />
+
                     </div>
 
                     <h3>
@@ -262,6 +324,12 @@ function DashboardPage() {
                     <h2>
                         {stats.attendance}%
                     </h2>
+
+                    <div className="kpi-trend negative">
+
+                        -2.1%
+
+                    </div>
 
                 </div>
 
@@ -279,14 +347,17 @@ function DashboardPage() {
 
                     <ResponsiveContainer
                         width="100%"
-                        height={300}
+                        height={320}
                     >
 
                         <BarChart
-                            data={
-                                employeeGrowthData
-                            }
+                            data={employeeData}
                         >
+
+                            <CartesianGrid
+                                strokeDasharray="3 3"
+                                opacity={0.1}
+                            />
 
                             <XAxis dataKey="month" />
 
@@ -296,7 +367,8 @@ function DashboardPage() {
 
                             <Bar
                                 dataKey="employees"
-                                radius={[8, 8, 0, 0]}
+                                radius={[10,10,0,0]}
+                                fill="#2563eb"
                             />
 
                         </BarChart>
@@ -313,26 +385,28 @@ function DashboardPage() {
 
                     <ResponsiveContainer
                         width="100%"
-                        height={300}
+                        height={320}
                     >
 
                         <PieChart>
 
                             <Pie
 
-                                data={
-                                    projectChartData
-                                }
+                                data={projectData}
 
                                 dataKey="value"
 
                                 outerRadius={110}
 
                                 label
+
+                                isAnimationActive
+
+                                animationDuration={1200}
                             >
 
                                 {
-                                    projectChartData.map(
+                                    projectData.map(
 
                                         (
                                             entry,
@@ -340,7 +414,9 @@ function DashboardPage() {
                                         ) => (
 
                                             <Cell
+
                                                 key={index}
+
                                                 fill={
                                                     COLORS[index]
                                                 }
@@ -359,6 +435,57 @@ function DashboardPage() {
                     </ResponsiveContainer>
 
                 </div>
+
+            </div>
+
+            {/* REVENUE */}
+
+            <div className="dashboard-section">
+
+                <h2>
+                    Revenue Forecast
+                </h2>
+
+                <ResponsiveContainer
+                    width="100%"
+                    height={340}
+                >
+
+                    <LineChart
+                        data={revenueData}
+                    >
+
+                        <CartesianGrid
+                            strokeDasharray="3 3"
+                            opacity={0.1}
+                        />
+
+                        <XAxis dataKey="month" />
+
+                        <YAxis />
+
+                        <Tooltip />
+
+                        <Line
+
+                            type="monotone"
+
+                            dataKey="revenue"
+
+                            stroke="#2563eb"
+
+                            strokeWidth={4}
+
+                            dot={{ r: 6 }}
+
+                            isAnimationActive
+
+                            animationDuration={1400}
+                        />
+
+                    </LineChart>
+
+                </ResponsiveContainer>
 
             </div>
 
@@ -392,7 +519,7 @@ function DashboardPage() {
 
             </div>
 
-            {/* RECENT ACTIVITIES */}
+            {/* ACTIVITIES */}
 
             <div className="dashboard-section">
 
@@ -403,19 +530,19 @@ function DashboardPage() {
                 <div className="activity-list">
 
                     <div className="activity-item">
-                        Hari updated attendance
+                        New employee onboarded
                     </div>
 
                     <div className="activity-item">
-                        New project created
+                        AI generated sales report
                     </div>
 
                     <div className="activity-item">
-                        Lead converted to customer
+                        Project moved to completed
                     </div>
 
                     <div className="activity-item">
-                        Payroll processed
+                        Lead converted successfully
                     </div>
 
                 </div>

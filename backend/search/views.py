@@ -2,86 +2,137 @@ from rest_framework.views import APIView
 
 from rest_framework.response import Response
 
-from rest_framework.permissions import IsAuthenticated
-
-from customers.models import Customer
+from rest_framework.permissions import (
+    IsAuthenticated
+)
 
 from leads.models import Lead
 
 from employees.models import Employee
+
+from customers.models import Customer
+
+from projects.models import Project
 
 from tasks.models import Task
 
 
 class GlobalSearchView(APIView):
 
-    permission_classes = [IsAuthenticated]
+    permission_classes = [
+        IsAuthenticated
+    ]
 
     def get(self, request):
 
-        query = request.GET.get('q', '')
+        query = request.GET.get(
 
-        customers = Customer.objects.filter(
-            name__icontains=query
-        )[:5]
+            'q',
+
+            ''
+        )
+
+        if not query:
+
+            return Response({
+
+                'leads': [],
+
+                'employees': [],
+
+                'customers': [],
+
+                'projects': [],
+
+                'tasks': [],
+            })
 
         leads = Lead.objects.filter(
+
             name__icontains=query
         )[:5]
 
         employees = Employee.objects.filter(
+
+            first_name__icontains=query
+        )[:5]
+
+        customers = Customer.objects.filter(
+
+            name__icontains=query
+        )[:5]
+
+        projects = Project.objects.filter(
+
             name__icontains=query
         )[:5]
 
         tasks = Task.objects.filter(
+
             title__icontains=query
         )[:5]
 
-        results = {
+        return Response({
 
-            "customers": [
-
-                {
-                    "id": str(c.id),
-
-                    "name": c.name,
-                }
-
-                for c in customers
-            ],
-
-            "leads": [
+            'leads': [
 
                 {
-                    "id": str(l.id),
 
-                    "name": l.name,
+                    'id': str(lead.id),
+
+                    'name': lead.name,
                 }
 
-                for l in leads
+                for lead in leads
             ],
 
-            "employees": [
+            'employees': [
 
                 {
-                    "id": str(e.id),
 
-                    "name": e.name,
+                    'id': str(emp.id),
+
+                    'name':
+
+                    f'{emp.first_name} {emp.last_name}',
                 }
 
-                for e in employees
+                for emp in employees
             ],
 
-            "tasks": [
+            'customers': [
 
                 {
-                    "id": str(t.id),
 
-                    "title": t.title,
+                    'id': str(customer.id),
+
+                    'name': customer.name,
                 }
 
-                for t in tasks
+                for customer in customers
             ],
-        }
 
-        return Response(results)
+            'projects': [
+
+                {
+
+                    'id': str(project.id),
+
+                    'name': project.name,
+                }
+
+                for project in projects
+            ],
+
+            'tasks': [
+
+                {
+
+                    'id': str(task.id),
+
+                    'name': task.title,
+                }
+
+                for task in tasks
+            ],
+        })

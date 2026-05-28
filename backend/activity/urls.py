@@ -1,13 +1,15 @@
 from django.urls import path
 
 from .views import (
-    ActivityFeedView
+    ActivityListView
 )
 
 urlpatterns = [
 
     path(
+
         '',
-        ActivityFeedView.as_view()
+
+        ActivityListView.as_view()
     ),
 ]

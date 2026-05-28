@@ -3,28 +3,15 @@ import {
     useState,
 } from "react";
 
-import {
-    useNavigate,
-    useLocation,
-} from "react-router-dom";
-
-import api from "../api/axios";
+import GlobalSearch from "../components/GlobalSearch";
+import NotificationBell from "../components/NotificationBell";
 
 import "../styles/Navbar.css";
 
 function Navbar() {
 
-    const navigate =
-        useNavigate();
-
-    const location =
-        useLocation();
-
     const [darkMode, setDarkMode] =
         useState(false);
-
-    const [notifications, setNotifications] =
-        useState([]);
 
     useEffect(() => {
 
@@ -42,29 +29,7 @@ function Navbar() {
             setDarkMode(true);
         }
 
-        fetchNotifications();
-
     }, []);
-
-    const fetchNotifications =
-        async () => {
-
-        try {
-
-            const response =
-                await api.get(
-                    "notifications/"
-                );
-
-            setNotifications(
-                response.data
-            );
-
-        } catch (error) {
-
-            console.log(error);
-        }
-    };
 
     const toggleTheme = () => {
 
@@ -94,24 +59,23 @@ function Navbar() {
         setDarkMode(!darkMode);
     };
 
-    const logout = () => {
-
-        localStorage.clear();
-
-        navigate("/login");
-    };
-
     return (
 
         <div className="navbar">
 
-            <div className="navbar-title">
+            <div className="navbar-logo">
 
-                Zenjade ERP
+                Zenjade CRM
 
             </div>
 
             <div className="navbar-actions">
+
+                <div className="navbar-search-wrapper">
+
+                    <GlobalSearch />
+
+                </div>
 
                 <button
                     className="theme-btn"
@@ -126,43 +90,7 @@ function Navbar() {
 
                 </button>
 
-                <div
-                    className="notification-bell"
-
-                    onClick={() =>
-                        navigate(
-                            "/notifications"
-                        )
-                    }
-                >
-
-                    🔔
-
-                    <span className="notification-count">
-
-                        {
-                            notifications.length
-                        }
-
-                    </span>
-
-                </div>
-
-                {
-                    location.pathname ===
-                    "/dashboard" && (
-
-                        <button
-                            className="logout-btn"
-                            onClick={logout}
-                        >
-
-                            Logout
-
-                        </button>
-
-                    )
-                }
+                <NotificationBell />
 
             </div>
 

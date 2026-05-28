@@ -6,6 +6,8 @@ import {
     useNavigate,
 } from "react-router-dom";
 
+import toast from "react-hot-toast";
+
 import api from "../../api/axios";
 
 import "../../styles/CreateLeadPage.css";
@@ -355,6 +357,9 @@ function CreateLeadPage() {
                             }
 
                         </button>
+                        toast.success(
+                            "Lead created successfully"
+                        );
 
                     </div>
 

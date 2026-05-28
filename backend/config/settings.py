@@ -71,6 +71,7 @@ INSTALLED_APPS = [
     'activity',
     'documents',
     'auditlog',
+    'analytics',
 ]
 
 MIDDLEWARE = [

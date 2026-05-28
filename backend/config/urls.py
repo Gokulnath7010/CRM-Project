@@ -39,8 +39,8 @@ urlpatterns = [
     path('api/search/', include('search.urls')),
     path('api/activity/', include('activity.urls')),
     path('api/documents/',include('documents.urls')),
-    path(
-    'api/activity-logs/',include('auditlog.urls')),
+    path('api/activity-logs/',include('auditlog.urls')),
+    path('api/analytics/', include('analytics.urls')),
 ]
 
 urlpatterns += static(

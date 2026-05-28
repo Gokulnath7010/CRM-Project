@@ -278,7 +278,7 @@
 
     flex: 1;
 
-    min-width: 320px;
+    min-width: 0;
 }
 
 .employees-search::before {
@@ -339,7 +339,7 @@
 
 .employees-filter-select {
 
-    min-width: 220px;
+    min-width: 0;
 }
 
 .employees-filter-select select {

@@ -1,6 +1,10 @@
-import { useState } from "react";
+import {
+    useState,
+} from "react";
 
-import { useNavigate, Link } from "react-router-dom";
+import {
+    useNavigate,
+} from "react-router-dom";
 
 import api from "../api/axios";
 
@@ -8,16 +12,22 @@ import "../styles/LoginPage.css";
 
 function LoginPage() {
 
-    const navigate = useNavigate();
+    const navigate =
+        useNavigate();
 
-    const [formData, setFormData] = useState({
-        username: "",
-        password: "",
-    });
+    const [formData, setFormData] =
+        useState({
 
-    const [error, setError] = useState("");
+            username: "",
 
-    const [loading, setLoading] = useState(false);
+            password: "",
+        });
+
+    const [loading, setLoading] =
+        useState(false);
+
+    const [error, setError] =
+        useState("");
 
     const handleChange = (e) => {
 
@@ -25,164 +35,201 @@ function LoginPage() {
 
             ...formData,
 
-            [e.target.name]: e.target.value,
+            [e.target.name]:
+                e.target.value,
         });
     };
 
-    const handleSubmit = async (e) => {
+    const handleSubmit =
+        async (e) => {
 
         e.preventDefault();
-
-        setLoading(true);
 
         setError("");
 
         try {
 
-            const response = await api.post(
+            setLoading(true);
 
-                "auth/login/",
+            const response =
+                await api.post(
 
-                formData
-            );
+                    "/auth/login/",
+
+                    formData
+                );
 
             localStorage.setItem(
+
                 "access",
+
                 response.data.access
             );
 
             localStorage.setItem(
+
                 "refresh",
+
                 response.data.refresh
             );
 
             localStorage.setItem(
-                "username",
-                response.data.username
-            );
 
-            localStorage.setItem(
-                "role",
-                response.data.role
-                ?.trim()
-                ?.toUpperCase()
-            );
+                "user",
 
-            localStorage.setItem(
-                "profile_picture",
+                JSON.stringify({
 
-                response.data.profile_picture
-                    ? `http://127.0.0.1:8000${response.data.profile_picture}`
-                    : ""
+                    username:
+                        response.data.username,
+
+                    role:
+                        response.data.role,
+
+                    profile_picture:
+                        response.data.profile_picture,
+                })
             );
 
             navigate("/dashboard");
 
-        } catch (err) {
+        } catch (error) {
 
             setError(
-                "Invalid username or password"
-            );
-        }
 
-        setLoading(false);
+                error?.response?.data?.detail ||
+
+                "Invalid credentials"
+            );
+
+        } finally {
+
+            setLoading(false);
+        }
     };
 
     return (
 
         <div className="login-page">
 
-            <div className="login-overlay">
+            <div className="login-card">
 
-                <div className="login-card">
+                <div className="login-header">
 
-                    <div className="login-header">
+                    <h1>
+                        Zenjade ERP
+                    </h1>
 
-                        <h1>
-                            Zenjade ERP
-                        </h1>
+                    <p>
+                        Welcome back
+                    </p>
 
-                        <p>
-                            Enterprise Resource Platform
-                        </p>
+                </div>
+
+                <form
+                    onSubmit={handleSubmit}
+                    className="login-form"
+                >
+
+                    <div className="login-field">
+
+                        <label>
+                            Username
+                        </label>
+
+                        <input
+
+                            className="login-input"
+
+                            type="text"
+
+                            name="username"
+
+                            placeholder="Enter username"
+
+                            value={
+                                formData.username
+                            }
+
+                            onChange={handleChange}
+
+                            required
+                        />
 
                     </div>
 
-                    <form
-                        onSubmit={handleSubmit}
-                        className="login-form"
-                    >
+                    <div className="login-field">
 
-                        <div className="input-group">
+                        <label>
+                            Password
+                        </label>
 
-                            <label>
-                                Username
-                            </label>
+                        <input
 
-                            <input
-                                type="text"
-                                name="username"
-                                placeholder="Enter username"
-                                value={formData.username}
-                                onChange={handleChange}
-                                required
-                            />
+                            className="login-input"
 
-                        </div>
+                            type="password"
 
-                        <div className="input-group">
+                            name="password"
 
-                            <label>
-                                Password
-                            </label>
+                            placeholder="Enter password"
 
-                            <input
-                                type="password"
-                                name="password"
-                                placeholder="Enter password"
-                                value={formData.password}
-                                onChange={handleChange}
-                                required
-                            />
-
-                        </div>
-
-                        {error && (
-
-                            <div className="login-error">
-                                {error}
-                            </div>
-
-                        )}
-
-                        <button
-                            type="submit"
-                            className="login-btn"
-                        >
-
-                            {
-                                loading
-                                    ? "Signing In..."
-                                    : "Sign In"
+                            value={
+                                formData.password
                             }
 
-                        </button>
+                            onChange={handleChange}
 
-                        <p className="register-link">
+                            required
+                        />
 
-                            Don't have an account?
+                    </div>
 
-                            <Link to="/register">
+                    {
+                        error && (
 
-                                Register
+                            <div className="login-error">
 
-                            </Link>
+                                {error}
 
-                        </p>
+                            </div>
+                        )
+                    }
 
-                    </form>
+                    <button
 
-                </div>
+                        type="submit"
+
+                        className="login-btn"
+                    >
+
+                        {
+
+                            loading
+
+                            ? "Signing In..."
+
+                            : "Login"
+                        }
+
+                    </button>
+
+                    <div className="login-register-link">
+
+                        Don't have an account?
+
+                        <span
+                            onClick={() =>
+                                navigate("/register")
+                            }
+                        >
+
+                            Register
+
+                        </span>
+
+                    </div>
+
+                </form>
 
             </div>
 

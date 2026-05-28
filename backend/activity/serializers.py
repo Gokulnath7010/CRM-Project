@@ -4,11 +4,14 @@ from .models import Activity
 
 
 class ActivitySerializer(
+
     serializers.ModelSerializer
 ):
 
     username = serializers.CharField(
+
         source='user.username',
+
         read_only=True
     )
 
@@ -16,4 +19,21 @@ class ActivitySerializer(
 
         model = Activity
 
-        fields = '__all__'
+        fields = [
+
+            'id',
+
+            'user',
+
+            'username',
+
+            'activity_type',
+
+            'title',
+
+            'description',
+
+            'metadata',
+
+            'created_at',
+        ]

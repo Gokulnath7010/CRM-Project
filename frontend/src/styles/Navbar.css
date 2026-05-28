@@ -1,186 +1,81 @@
 .navbar {
-    height: 80px;
-    background: white;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 30px;
+    height: 72px;
+
+    background: rgba(255,255,255,0.9);
+
+    backdrop-filter: blur(12px);
+
     border-bottom: 1px solid #e2e8f0;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 24px;
+
     position: sticky;
     top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+
+    z-index: 900;
 }
 
-.navbar-title {
+.navbar-logo {
     font-size: 24px;
-    font-weight: 700;
-    color: #0f172a;
+    font-weight: 800;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #3b82f6
+    );
+
+    background-clip: text;
+
+    -webkit-background-clip: text;
+
+    color: transparent;
+
+    -webkit-text-fill-color: transparent;
 }
 
 .navbar-actions {
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 14px;
+}
+
+.navbar-search-wrapper {
+    width: 280px;
 }
 
 .theme-btn {
-    width: 45px;
-    height: 45px;
-    border: none;
-    border-radius: 12px;
-    background: #f1f5f9;
+    width: 48px;
+    height: 48px;
+
+    border: 1px solid #dbe4f0;
+    border-radius: 14px;
+
+    background: white;
+
     cursor: pointer;
+
     font-size: 18px;
-    transition: 0.3s;
+
+    transition: 0.3s ease;
 }
 
 .theme-btn:hover {
-    background: #e2e8f0;
-}
-
-.notification-bell {
-    position: relative;
-    width: 45px;
-    height: 45px;
-    border-radius: 12px;
-    background: #f1f5f9;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    font-size: 20px;
-    transition: 0.3s;
-}
-
-.notification-bell:hover {
-    background: #e2e8f0;
-}
-
-.notification-count {
-    position: absolute;
-    top: -5px;
-    right: -5px;
-    width: 20px;
-    height: 20px;
-    background: #ef4444;
-    color: white;
-    border-radius: 50%;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-.navbar-profile {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 8px 14px;
-    border-radius: 16px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.navbar-profile:hover {
-    background: #f8fafc;
-}
-
-.navbar-avatar,
-.navbar-avatar-placeholder {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-}
-
-.navbar-avatar {
-    object-fit: cover;
-    border: 2px solid #dbeafe;
-}
-
-.navbar-avatar-placeholder {
-    background: linear-gradient(
-        135deg,
-        #2563eb,
-        #3b82f6
-    );
-
-    color: white;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-size: 20px;
-
-    font-weight: bold;
-}
-
-.navbar-user-info {
-    display: flex;
-    flex-direction: column;
-}
-
-.navbar-user-info h4 {
-    margin: 0;
-    font-size: 15px;
-    font-weight: 600;
-    color: #0f172a;
-}
-
-.navbar-user-info p {
-    margin: 2px 0 0 0;
-    font-size: 12px;
-    color: #64748b;
-    text-transform: capitalize;
-}
-
-.logout-btn {
-    background: #ef4444;
-    color: white;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 12px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.3s;
-}
-
-.logout-btn:hover {
-    background: #dc2626;
+    transform: translateY(-2px);
 }
 
 body.dark .navbar {
-    background: #1e293b;
-    border-bottom: 1px solid #334155;
+    background: rgba(15,23,42,0.75);
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
-body.dark .navbar-title {
+body.dark .theme-btn {
+    background: rgba(255,255,255,0.08);
+
     color: white;
-}
-
-body.dark .theme-btn,
-body.dark .notification-bell {
-    background: #334155;
-    color: white;
-}
-
-body.dark .theme-btn:hover,
-body.dark .notification-bell:hover {
-    background: #475569;
-}
-
-body.dark .navbar-profile:hover {
-    background: #334155;
-}
-
-body.dark .navbar-user-info h4 {
-    color: white;
-}
-
-body.dark .navbar-user-info p {
-    color: #cbd5e1;
 }

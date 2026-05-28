@@ -1,3 +1,7 @@
+import {
+    useState,
+} from "react";
+
 import { Outlet } from "react-router-dom";
 
 import Sidebar from "../components/Sidebar";
@@ -7,13 +11,25 @@ import "../styles/Layout.css";
 
 function MainLayout() {
 
+    const [collapsed, setCollapsed] =
+        useState(false);
+
     return (
 
         <div className="app-layout">
 
-            <Sidebar />
+            <Sidebar
+                collapsed={collapsed}
+                setCollapsed={setCollapsed}
+            />
 
-            <div className="app-main">
+            <div
+                className={
+                    collapsed
+                        ? "app-main collapsed"
+                        : "app-main"
+                }
+            >
 
                 <Navbar />
 
